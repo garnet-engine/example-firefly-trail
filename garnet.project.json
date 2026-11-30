@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "name": "Firefly Trail",
+  "app_id": "org.garnetengine.fireflytrail",
+  "version": "0.1.0",
+  "executable": "FireflyTrail",
+  "entry": "desktop.cr",
+  "dependencies": [
+    "garnet-engine",
+    "garnet-text-system",
+    "garnet-ui",
+    "garnet-text",
+    "garnet-vector"
+  ],
+  "scenes": {"paths": [], "start": null},
+  "specs": ["spec/firefly_trail_spec.cr"],
+  "targets": {
+    "desktop-gl": {"platform": "desktop", "backend": "gl", "dependencies": ["garnet-text-harfbuzz", "harfbuzz"]},
+    "ios": {"platform": "ios", "backend": "metal", "entry": "ios.cr", "dependencies": ["garnet-renderer-metal"],
+            "info_plist": "Info.plist", "host": "../engine/native/ios/host.m",
+            "frameworks": ["GameController", "AVFAudio", "QuartzCore", "Metal", "UIKit", "CoreText"],
+            "link": ["../text-system/native/system_font.c"]}
+  },
+  "default_target": "desktop-gl"
+}
