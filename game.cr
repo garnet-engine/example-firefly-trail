@@ -1,14 +1,15 @@
 require "garnet-engine"
 require "garnet-ui/plugin"
 require "./board"
+require "./scene"
 
 module Garnet::Examples::FireflyTrail
   include Garnet::Prelude
 
-  DARK       = Color.new(0.008, 0.018, 0.027, 1)
-  TRAIL      = Color.new(0.115, 0.55, 0.35, 1)
-  HEAD       = Color.new(0.38, 0.92, 0.55, 1)
-  GLOW       = Color.new(0.97, 0.55, 0.09, 1)
+  DARK  = Color.new(0.008, 0.018, 0.027, 1)
+  TRAIL = Color.new(0.115, 0.55, 0.35, 1)
+  HEAD  = Color.new(0.38, 0.92, 0.55, 1)
+  GLOW  = Color.new(0.97, 0.55, 0.09, 1)
   # The HUD colours are the original UIKit (sRGB) values.
   BACKGROUND = Color.srgb(0.085, 0.14, 0.18)
   TEXT       = Color.srgb(0.82, 0.96, 0.90)
@@ -178,23 +179,19 @@ module Garnet::Examples::FireflyTrail
       end
     end
 
+    # Loads the authored board layout (`scenes/board.json`) and marks its
+    # nodes for the game: the board holds the trail, the light follows the
+    # board's light and the camera shows the board in the stage panel.
     private def build_board(world : World) : Entity
-      bytes = Bytes.new(Board::WIDTH * Board::HEIGHT * 4) do |index|
-        cell, channel = index.divmod(4)
-        x, y = cell % Board::WIDTH, cell // Board::WIDTH
-        palette = (x + y).even? ? {10_u8, 24_u8, 32_u8, 255_u8} : {12_u8, 28_u8, 36_u8, 255_u8}
-        palette[channel]
-      end
-      checker = TextureRegion.new(Texture.new(Graphics::Image.new(Board::WIDTH, Board::HEIGHT, bytes, color_space: Graphics::ColorSpace::Linear)))
-      board = world.spawn(Name.new("board"), BoardRoot.new)
-      world.spawn(Sprite.new(checker, Board::WIDTH, Board::HEIGHT), parent: board)
-      light = world.spawn(LightMarker.new, Transform.new(angle: ::Math::PI / 4), Scene::Components::Visibility.new(true), parent: board)
-      world.spawn(square(0.68, GLOW.lerp(DARK, 0.45)), parent: light)
-      world.spawn(square(0.4, GLOW), parent: light)
-      # Fit the board with a 4% margin into the stage panel (see `build`).
-      margin_x, margin_y = Board::WIDTH / 0.96 - Board::WIDTH, Board::HEIGHT / 0.96 - Board::HEIGHT
-      world.spawn(Name.new("camera"), Camera2D.new(clear_color: DARK,
-        fit: {-margin_x / 2, -margin_y / 2, Board::WIDTH + margin_x, Board::HEIGHT + margin_y}), parent: board)
+      registry = world.resource(SceneData::Registry) { SceneData::Registry.new }
+      FireflyTrail.register(registry)
+      instance = registry.build(BOARD_SCENE)
+      world.adopt(instance.root)
+      instance["board"] << BoardRoot.new
+      light = instance["light"]
+      light << LightMarker.new
+      light << Scene::Components::Visibility.new(true)
+      instance["camera"]
     end
 
     private def segment(world : World, parent : Entity, index : Int32) : Entity

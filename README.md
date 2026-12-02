@@ -8,6 +8,14 @@ button are a `UI::Plugin` tree. `ios.cr` is `World.new` + `App::IOS` +
 `world.run` on the shared host (`engine/native/ios/host.m`); `desktop.cr`
 runs the same plugin in a window.
 
+The board, its checkerboard, the light and the camera are laid out in
+`scenes/board.json`, which `garnet edit` opens in the editor's 2D view
+(`editor.cr` registers the `firefly.checker` component from `scene.cr`).
+The game compiles the scene in and attaches its markers to the `board`,
+`light` and `camera` nodes; the trail segments are spawned as the run goes.
+`spec/board_scene_spec.cr` moves the light in the editor and loads the saved
+layout.
+
 Swipe (or press the arrow keys / WASD / D-pad) to start and steer. Collect
 amber lights to extend the trail. Hitting an edge or the trail ends the run.
 Tap **Restart** to set up a new run.

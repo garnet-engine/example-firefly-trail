@@ -5,6 +5,9 @@
   "version": "0.1.0",
   "executable": "FireflyTrail",
   "entry": "desktop.cr",
+  "editor": {
+    "entry": "editor.cr"
+  },
   "dependencies": [
     "garnet-engine",
     "garnet-text-system",
@@ -12,14 +15,51 @@
     "garnet-text",
     "garnet-vector"
   ],
-  "scenes": {"paths": [], "start": null},
-  "specs": ["spec/firefly_trail_spec.cr"],
+  "assets": {
+    "roots": [
+      "scenes"
+    ]
+  },
+  "scenes": {
+    "paths": [
+      "scenes/board.json"
+    ],
+    "start": null
+  },
+  "specs": [
+    "spec/firefly_trail_spec.cr",
+    "spec/board_scene_spec.cr"
+  ],
   "targets": {
-    "desktop-gl": {"platform": "desktop", "backend": "gl", "dependencies": ["garnet-text-harfbuzz", "harfbuzz"]},
-    "ios": {"platform": "ios", "backend": "metal", "entry": "ios.cr", "dependencies": ["garnet-renderer-metal"],
-            "info_plist": "Info.plist", "host": "../engine/native/ios/host.m",
-            "frameworks": ["GameController", "AVFAudio", "QuartzCore", "Metal", "UIKit", "CoreText"],
-            "link": ["../text-system/native/system_font.c"]}
+    "desktop-gl": {
+      "platform": "desktop",
+      "backend": "gl",
+      "dependencies": [
+        "garnet-text-harfbuzz",
+        "harfbuzz"
+      ]
+    },
+    "ios": {
+      "platform": "ios",
+      "backend": "metal",
+      "entry": "ios.cr",
+      "dependencies": [
+        "garnet-renderer-metal"
+      ],
+      "info_plist": "Info.plist",
+      "host": "../engine/native/ios/host.m",
+      "frameworks": [
+        "GameController",
+        "AVFAudio",
+        "QuartzCore",
+        "Metal",
+        "UIKit",
+        "CoreText"
+      ],
+      "link": [
+        "../text-system/native/system_font.c"
+      ]
+    }
   },
   "default_target": "desktop-gl"
 }

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "root": {
+    "id": "firefly",
+    "name": "Firefly Trail",
+    "children": [
+      {
+        "id": "board",
+        "name": "Board",
+        "components": [
+          {"type": "garnet.transform2d", "version": 1, "values": {}}
+        ],
+        "children": [
+          {
+            "id": "checker",
+            "name": "Checkerboard",
+            "components": [
+              {"type": "garnet.transform2d", "version": 1, "values": {}},
+              {"type": "firefly.checker", "version": 1, "values": {"columns": 16, "rows": 22}}
+            ]
+          },
+          {
+            "id": "light",
+            "name": "Light",
+            "components": [
+              {"type": "garnet.transform2d", "version": 1, "values": {"x": 8.5, "y": 11.5, "angle": 45}}
+            ],
+            "children": [
+              {
+                "id": "light-glow",
+                "name": "Glow",
+                "components": [
+                  {"type": "garnet.transform2d", "version": 1, "values": {}},
+                  {"type": "garnet.sprite2d", "version": 1, "values": {"width": 0.68, "height": 0.68, "tint": [0.5371, 0.3106, 0.06165, 1.0]}}
+                ]
+              },
+              {
+                "id": "light-core",
+                "name": "Core",
+                "components": [
+                  {"type": "garnet.transform2d", "version": 1, "values": {}},
+                  {"type": "garnet.sprite2d", "version": 1, "values": {"width": 0.4, "height": 0.4, "tint": [0.97, 0.55, 0.09, 1.0]}}
+                ]
+              }
+            ]
+          },
+          {
+            "id": "camera",
+            "name": "Camera",
+            "components": [
+              {"type": "garnet.camera2d", "version": 1, "values": {
+                "clear_color": [0.008, 0.018, 0.027, 1.0],
+                "fit_x": -0.3333, "fit_y": -0.4583, "fit_width": 16.6667, "fit_height": 22.9167
+              }}
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
