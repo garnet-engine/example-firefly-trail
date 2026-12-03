@@ -39,6 +39,15 @@
         "harfbuzz"
       ]
     },
+    "desktop-vulkan": {
+      "platform": "desktop",
+      "backend": "vulkan",
+      "dependencies": [
+        "garnet-platform-glfw-vulkan",
+        "garnet-text-harfbuzz",
+        "harfbuzz"
+      ]
+    },
     "ios": {
       "platform": "ios",
       "backend": "metal",
