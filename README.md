@@ -41,3 +41,19 @@ collected and the trail turned, and reads back the presented frame.
 crystal spec engine/spec/firefly_trail_spec.cr   # headless, driven by tapes
 garnet run --project engine/examples/firefly_trail  # desktop window
 ```
+
+## Build on Windows
+
+From a Visual Studio 2022 Developer prompt with Crystal 1.19.1, GNU make,
+GLFW 3.4 (`lib-vc2022` on `CRYSTAL_LIBRARY_PATH`) and the vcpkg ports
+`harfbuzz[core]`, `fribidi` and `libunibreak` (`x64-windows`; `lib` on
+`CRYSTAL_LIBRARY_PATH`, `bin` on `PATH`). Text uses Segoe UI from
+`%WINDIR%\Fonts`.
+
+```sh
+garnet build --target desktop-gl       # or desktop-vulkan, with the Vulkan SDK
+.garnet/build/desktop-gl-debug/FireflyTrail.exe
+```
+
+The `windows` CI job builds both targets and renders them on Mesa's
+llvmpipe and lavapipe.
