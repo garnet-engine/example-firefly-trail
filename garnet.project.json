@@ -6,7 +6,27 @@
   "executable": "FireflyTrail",
   "entry": "desktop.cr",
   "editor": {
-    "entry": "editor.cr"
+    "entry": "editor.cr",
+    "dependencies": [
+      "garnet-editor-sprites"
+    ],
+    "profiles": {
+      "art": {
+        "label": "Art & sprites",
+        "modes": [
+          "scenes",
+          "sprites",
+          "data"
+        ]
+      },
+      "code": {
+        "label": "Code",
+        "modes": [
+          "scenes",
+          "code"
+        ]
+      }
+    }
   },
   "dependencies": [
     "garnet-engine",

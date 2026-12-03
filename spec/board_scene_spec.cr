@@ -81,4 +81,13 @@ describe "Firefly Trail's board scene" do
       world[1, 3].should be_close(12.5_f32, 0.01)
     end
   end
+
+  it "declares art and code editor profiles with garnet-editor-sprites" do
+    project = E::Project.open(File.expand_path("../garnet.project.json", __DIR__))
+    project.definition.editor_dependencies.should contain("garnet-editor-sprites")
+    art = project.definition.select_editor_profile("art") || fail "Missing art profile"
+    code = project.definition.select_editor_profile("code") || fail "Missing code profile"
+    art.modes.should contain("sprites")
+    code.modes.should_not contain("sprites")
+  end
 end
