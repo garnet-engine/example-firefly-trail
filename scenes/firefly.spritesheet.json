@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "texture": "firefly_glow.png",
+  "slices": {
+    "pulse_0": {
+      "x": 0,
+      "y": 0,
+      "width": 16,
+      "height": 16,
+      "pivot_x": 0.5,
+      "pivot_y": 0.5
+    },
+    "pulse_1": {
+      "x": 16,
+      "y": 0,
+      "width": 16,
+      "height": 16,
+      "pivot_x": 0.5,
+      "pivot_y": 0.5
+    },
+    "pulse_2": {
+      "x": 32,
+      "y": 0,
+      "width": 16,
+      "height": 16,
+      "pivot_x": 0.5,
+      "pivot_y": 0.5
+    }
+  },
+  "animations": {
+    "pulse": {
+      "frames": [
+        {
+          "slice": "pulse_0",
+          "duration": 0.14
+        },
+        {
+          "slice": "pulse_1",
+          "duration": 0.14
+        },
+        {
+          "slice": "pulse_2",
+          "duration": 0.14
+        }
+      ],
+      "loop": true
+    }
+  }
+}
