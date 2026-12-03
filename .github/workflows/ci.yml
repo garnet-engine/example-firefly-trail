@@ -224,14 +224,14 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: vcpkg-cache
-          key: vcpkg-x64-windows-harfbuzz-core-fribidi-libunibreak-${{ github.run_id }}
-          restore-keys: vcpkg-x64-windows-harfbuzz-core-fribidi-libunibreak-
+          key: vcpkg-x64-windows-harfbuzz-core-fribidi-libunibreak-tree-sitter-${{ github.run_id }}
+          restore-keys: vcpkg-x64-windows-harfbuzz-core-fribidi-libunibreak-tree-sitter-
 
-      - name: Install harfbuzz, fribidi, libunibreak with vcpkg
+      - name: Install harfbuzz, fribidi, libunibreak, tree-sitter with vcpkg
         run: |
           mkdir -p vcpkg-cache
           vcpkg_root="$(cygpath -u "$VCPKG_INSTALLATION_ROOT")"
-          "$vcpkg_root/vcpkg" install "harfbuzz[core]" fribidi libunibreak --triplet x64-windows
+          "$vcpkg_root/vcpkg" install "harfbuzz[core]" fribidi libunibreak tree-sitter --triplet x64-windows
           installed="$vcpkg_root/installed/x64-windows"
           echo "VCPKG_LIB=$(cygpath -w "$installed/lib")" >> "$GITHUB_ENV"
           cygpath -w "$installed/bin" >> "$GITHUB_PATH"
