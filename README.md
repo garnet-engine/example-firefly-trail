@@ -46,7 +46,7 @@ garnet run --project engine/examples/firefly_trail  # desktop window
 
 From a Visual Studio 2022 Developer prompt with Crystal 1.19.1, GNU make,
 GLFW 3.4 (`lib-vc2022` on `CRYSTAL_LIBRARY_PATH`) and the vcpkg ports
-`harfbuzz[core]`, `fribidi` and `libunibreak` (`x64-windows`; `lib` on
+`harfbuzz[core]`, `fribidi`, `libunibreak` and (for the editor specs) `tree-sitter` (`x64-windows`; `lib` on
 `CRYSTAL_LIBRARY_PATH`, `bin` on `PATH`). Text uses Segoe UI from
 `%WINDIR%\Fonts`.
 
