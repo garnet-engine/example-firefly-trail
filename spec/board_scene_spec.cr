@@ -66,7 +66,7 @@ describe "Firefly Trail's board scene" do
         router.down
         router.move(x - 60_f32, y + 20_f32)
         router.up
-        editor.selection.get.should eq("light-core")
+        editor.selection.should eq("light-core")
         editor.save
       ensure
         router.close
