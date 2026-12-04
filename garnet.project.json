@@ -7,18 +7,7 @@
   "entry": "desktop.cr",
   "editor": {
     "entry": "editor.cr",
-    "dependencies": [
-      "garnet-editor-sprites"
-    ],
     "profiles": {
-      "art": {
-        "label": "Art & sprites",
-        "modes": [
-          "scenes",
-          "sprites",
-          "data"
-        ]
-      },
       "code": {
         "label": "Code",
         "modes": [
